@@ -93,7 +93,10 @@ export default function TetherKingCaseStudy() {
             <span className="mb-6 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-gold">
               Client · MantisPro LLC · Character, Voice, Video, Social, Web
             </span>
-            <h1 className="font-display text-6xl font-bold leading-none text-cream md:text-7xl lg:text-8xl">
+            {/* Fluid size: "TetherKing" is ~5.25em wide, so 14vw always fits with side
+                margins (≈275px of 327px at 375px wide). Capped at 5.5rem so it fits the
+                lg two-column hero; full 8xl from xl. Never breaks mid-word. */}
+            <h1 className="whitespace-nowrap font-display text-[clamp(2.5rem,14vw,5.5rem)] font-bold leading-none text-cream [hyphens:none] xl:text-8xl">
               {TITLE}
             </h1>
             <p className="mt-8 font-display text-2xl italic leading-snug text-cream md:text-3xl">
@@ -123,7 +126,7 @@ export default function TetherKingCaseStudy() {
 
           <AnimatedReveal delay={0.15} className="mx-auto w-full max-w-md">
             <Image
-              src="/images/work/tetherking/king-1.PNG"
+              src="/images/work/tetherking/king-1.png"
               alt="The King — a one-eyed, crowned baseball, mouth open mid-taunt"
               width={1122}
               height={1402}

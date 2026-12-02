@@ -15,7 +15,7 @@ export const metadata: Metadata = {
       "Selected projects across video production, audio production, music, and website design from Clever Clover Studio.",
     url: "/work",
     siteName: "Clever Clover Studio",
-    images: [{ url: "https://www.cleverclover.studio/images/og-image.PNG" }],
+    images: [{ url: "https://www.cleverclover.studio/images/og-image.png" }],
     type: "website",
   },
   twitter: {
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     title: "Our Work | Clever Clover Studio",
     description:
       "Selected projects across video production, audio production, music, and website design from Clever Clover Studio.",
-    images: ["https://www.cleverclover.studio/images/og-image.PNG"],
+    images: ["https://www.cleverclover.studio/images/og-image.png"],
   },
 };
 
@@ -34,9 +34,10 @@ export default function WorkPage() {
         label="Portfolio"
         headline="The work speaks."
         subheadline="Selected projects across video, audio, music, and web — each one built to make people feel something."
+        compact
       />
 
-      <section className="bg-dark-100 py-24">
+      <section className="bg-dark-100 pb-24 pt-4 md:pt-8">
         <div className="mx-auto max-w-7xl px-6">
           <AnimatedReveal>
             <WorkGrid projects={workProjects} />

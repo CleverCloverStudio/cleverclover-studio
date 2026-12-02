@@ -26,7 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const OG_IMAGE = { url: "https://www.cleverclover.studio/images/og-image.PNG", width: 1200, height: 630, alt: "Clever Clover Studio" };
+const OG_IMAGE = { url: "https://www.cleverclover.studio/images/og-image.png", width: 1200, height: 630, alt: "Clever Clover Studio" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.cleverclover.studio"),
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     title: "Clever Clover Studio — Creative Production in Phoenix, AZ",
     description:
       "A full-service creative production studio based in Phoenix, Arizona. Video production, audio production, music, and website design — everything we create makes people feel something.",
-    images: ["https://www.cleverclover.studio/images/og-image.PNG"],
+    images: ["https://www.cleverclover.studio/images/og-image.png"],
   },
 };
 

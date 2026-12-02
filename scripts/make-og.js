@@ -9,7 +9,7 @@
  *   background  canvas colour as hex, default #0A0A0A (brand near-black)
  *
  * Example:
- *   node scripts/make-og.js public/images/work/tetherking/king-2.PNG \
+ *   node scripts/make-og.js public/images/work/tetherking/king-2.png \
  *     public/images/work/tetherking/og-tetherking.jpg "#0A0A0A"
  *
  * The image is scaled to fit inside 1200×630 and centred. Its blacks are lifted

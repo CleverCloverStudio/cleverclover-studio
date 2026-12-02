@@ -563,7 +563,7 @@ export const workProjects: WorkProject[] = [
     tags: ["Video", "Audio", "Web"],
     group: "client",
     href: "/work/tetherking",
-    image: "/images/work/tetherking/king-2.PNG",
+    image: "/images/work/tetherking/king-2.png",
     imagePosition: "50% 55%",
     description:
       "A backyard training aid, a crowned rival with the voice of a snotty hall monitor, and a brand that picks a fight on purpose.",

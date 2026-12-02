@@ -19,7 +19,7 @@ export const metadata: Metadata = {
       "Custom songs for special moments, original artists distributed globally, and music licensing for creators and brands. Clever Clover Studio.",
     url: "/services/music",
     siteName: "Clever Clover Studio",
-    images: [{ url: "https://www.cleverclover.studio/images/og-image.PNG" }],
+    images: [{ url: "https://www.cleverclover.studio/images/og-image.png" }],
     type: "website",
   },
   twitter: {
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: "Music | Clever Clover Studio",
     description:
       "Custom songs for special moments, original artists distributed globally, and music licensing for creators and brands. Clever Clover Studio.",
-    images: ["https://www.cleverclover.studio/images/og-image.PNG"],
+    images: ["https://www.cleverclover.studio/images/og-image.png"],
   },
 };
 

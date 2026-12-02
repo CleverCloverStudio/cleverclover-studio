@@ -7,6 +7,17 @@ worth remembering. Keep it short — what changed and why, not every commit.
 
 ## December 2026
 
+- **12/2/2026 — Build guard for asset filenames; mobile fixes on /work and
+  /work/tetherking.** Renamed every uppercase image extension in `public/` to
+  lowercase (`og-image.png`, `king-1.png`, `king-2.png`) and updated all
+  references. New `scripts/check-filenames.js` runs as `prebuild` and fails the
+  build on uppercase extensions in `public/` or any asset path in `src/` that
+  doesn't match a git-tracked file exactly (case-sensitive), so Windows-only
+  passes can't reach Vercel. The TetherKing title now sizes fluidly
+  (`clamp(2.5rem, 14vw, 5.5rem)`, no wrapping) so it fits at 320px+ instead of
+  clipping mid-"g". `/work` uses a new `compact` PageHero and tighter grid
+  spacing: on a 375px phone the filter bar and first Client work card now sit
+  above the fold.
 - **12/2/2026 — Added `scripts/make-og.js`**, a reusable 1200×630 OG image generator (`node scripts/make-og.js <input> <output> [background]`; uses the sharp bundled with Next.js, no new dependency).
 - **12/2/2026 — Added a 1200×630 OG image for `/work/tetherking`** (`og-tetherking.jpg`: king-2 centred on the brand background so link previews show the whole King); page metadata + sitemap updated.
 - **12/2/2026 — Switched the `/work/tetherking` OG image to `king-2.PNG`** (page metadata + sitemap).

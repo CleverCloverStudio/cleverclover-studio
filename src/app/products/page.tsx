@@ -16,14 +16,14 @@ export const metadata = {
     description: "Architectural prompting for Suno v5. 310+ engineered assets across cinematic, hip-hop, and EDM. Built by a producer 9,000 Suno songs deep.",
     url: "https://www.cleverclover.studio/products",
     siteName: "Clever Clover Studio",
-    images: [{ url: "https://www.cleverclover.studio/images/og-image.PNG", width: 1200, height: 630 }],
+    images: [{ url: "https://www.cleverclover.studio/images/og-image.png", width: 1200, height: 630 }],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Suno AI Prompt Packs — Engineered, Not Collected",
     description: "Architectural prompting for Suno v5. Cinematic, hip-hop, EDM. $7 per pack.",
-    images: ["https://www.cleverclover.studio/images/og-image.PNG"],
+    images: ["https://www.cleverclover.studio/images/og-image.png"],
   },
   alternates: {
     canonical: "https://www.cleverclover.studio/products",
@@ -396,7 +396,7 @@ export default function ProductsPage() {
                   "name": "The Suno God-Mode Prompt Bible",
                   "description": "The complete reference for Suno AI music production. Vocal control, genre tags, structural tagging, pipe stacking, troubleshooting, and copy-paste templates. Compatible with Suno v5 and v5.5.",
                   "url": "https://cloverbryan.gumroad.com/l/usyno",
-                  "image": "https://www.cleverclover.studio/images/og-image.PNG",
+                  "image": "https://www.cleverclover.studio/images/og-image.png",
                   "brand": { "@type": "Brand", "name": "Clever Clover Studio" },
                   "offers": {
                     "@type": "Offer",
@@ -412,7 +412,7 @@ export default function ProductsPage() {
                   "name": "Cinematic Suno Prompts — Vol. 01",
                   "description": "80+ engineered God Mode assets for cinematic, trailer, and score production in Suno AI. Heroic trailers, dark thrillers, fantasy scores, cinematic battle anthems, and more.",
                   "url": "https://cloverbryan.gumroad.com/l/cinematic-trailer-score-suno-prompts",
-                  "image": "https://www.cleverclover.studio/images/og-image.PNG",
+                  "image": "https://www.cleverclover.studio/images/og-image.png",
                   "brand": { "@type": "Brand", "name": "Clever Clover Studio" },
                   "offers": {
                     "@type": "Offer",
@@ -428,7 +428,7 @@ export default function ProductsPage() {
                   "name": "Hip-Hop & Trap Suno Prompts — Vol. 02",
                   "description": "100+ engineered God Mode assets for hip-hop and trap production in Suno AI. Atlanta trap, boom-bap, melodic trap, R&B hybrid, drill, rage, conscious hip-hop, phonk.",
                   "url": "https://cloverbryan.gumroad.com/l/hip-hop-suno-prompts",
-                  "image": "https://www.cleverclover.studio/images/og-image.PNG",
+                  "image": "https://www.cleverclover.studio/images/og-image.png",
                   "brand": { "@type": "Brand", "name": "Clever Clover Studio" },
                   "offers": {
                     "@type": "Offer",
@@ -444,7 +444,7 @@ export default function ProductsPage() {
                   "name": "Electronic & EDM Suno Prompts — Vol. 03",
                   "description": "130+ engineered God Mode assets for electronic and EDM production in Suno AI. Maps the three EDM movements that matter in 2026 — Afro House, 3-Step, Melodic Techno, Speed Garage, Hard Techno, and more.",
                   "url": "https://cloverbryan.gumroad.com/l/edm-suno-prompts",
-                  "image": "https://www.cleverclover.studio/images/og-image.PNG",
+                  "image": "https://www.cleverclover.studio/images/og-image.png",
                   "brand": { "@type": "Brand", "name": "Clever Clover Studio" },
                   "offers": {
                     "@type": "Offer",
@@ -460,7 +460,7 @@ export default function ProductsPage() {
                   "name": "God Mode Suno Prompt Bundle — All 3 Volumes",
                   "description": "All three volumes of the God Mode Suno prompt pack series. 310+ engineered assets across cinematic, hip-hop, and EDM.",
                   "url": "https://cloverbryan.gumroad.com/l/suno-god-mode-3-pack",
-                  "image": "https://www.cleverclover.studio/images/og-image.PNG",
+                  "image": "https://www.cleverclover.studio/images/og-image.png",
                   "brand": { "@type": "Brand", "name": "Clever Clover Studio" },
                   "offers": {
                     "@type": "Offer",
@@ -476,7 +476,7 @@ export default function ProductsPage() {
                   "name": "The Suno God Mode Collection — Guide + All Volumes",
                   "description": "The complete Clever Clover Suno system. The God Mode Bible plus all current and future volumes of the prompt pack series.",
                   "url": "https://cloverbryan.gumroad.com/l/god-mode-collection",
-                  "image": "https://www.cleverclover.studio/images/og-image.PNG",
+                  "image": "https://www.cleverclover.studio/images/og-image.png",
                   "brand": { "@type": "Brand", "name": "Clever Clover Studio" },
                   "offers": {
                     "@type": "Offer",
@@ -492,7 +492,7 @@ export default function ProductsPage() {
               "@type": "Organization",
               "name": "Clever Clover Studio",
               "url": "https://www.cleverclover.studio",
-              "logo": "https://www.cleverclover.studio/images/og-image.PNG",
+              "logo": "https://www.cleverclover.studio/images/og-image.png",
               "founder": { "@type": "Person", "name": "CLOVER" },
               "description": "Creative production studio specializing in AI-assisted music production, video, audio, web design, and digital products. Producer of 9,000+ Suno tracks across four artist identities."
             }

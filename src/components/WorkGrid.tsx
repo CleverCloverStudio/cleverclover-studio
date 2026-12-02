@@ -192,7 +192,7 @@ export default function WorkGrid({ projects }: { projects: WorkProject[] }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25, ease: "easeOut" }}
-              className="mt-14 scroll-mt-28 first-of-type:mt-12"
+              className="mt-14 scroll-mt-28 first-of-type:mt-8 md:first-of-type:mt-12"
             >
               <div className="flex items-center gap-5">
                 <h2
@@ -206,7 +206,7 @@ export default function WorkGrid({ projects }: { projects: WorkProject[] }) {
 
               <motion.div
                 layout
-                className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+                className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 md:mt-8 lg:grid-cols-3"
               >
                 <AnimatePresence mode="popLayout">
                   {g.items.map((project) =>

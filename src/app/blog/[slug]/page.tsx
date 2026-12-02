@@ -23,7 +23,7 @@ export async function generateMetadata({
   if (!post) return {};
 
   const { meta } = post;
-  const ogImage = meta.ogImage ?? "/images/og-image.PNG";
+  const ogImage = meta.ogImage ?? "/images/og-image.png";
 
   return {
     title: meta.title,
@@ -93,7 +93,7 @@ export default async function BlogPostPage({
     },
     image: meta.ogImage
       ? `https://www.cleverclover.studio${meta.ogImage}`
-      : "https://www.cleverclover.studio/images/og-image.PNG",
+      : "https://www.cleverclover.studio/images/og-image.png",
     url: `https://www.cleverclover.studio/blog/${meta.slug}`,
     publisher: {
       "@type": "Organization",

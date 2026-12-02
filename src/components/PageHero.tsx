@@ -5,6 +5,8 @@ interface PageHeroProps {
   headline: string;
   subheadline: string;
   accentColor?: string;
+  /** Tighter vertical padding, for pages where content must start above the fold. */
+  compact?: boolean;
 }
 
 export default function PageHero({
@@ -12,9 +14,14 @@ export default function PageHero({
   headline,
   subheadline,
   accentColor = "rgba(201,168,76,0.08)",
+  compact = false,
 }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-dark py-28 md:py-36">
+    <section
+      className={`relative overflow-hidden bg-dark ${
+        compact ? "pb-8 pt-12 md:pb-14 md:pt-24" : "py-28 md:py-36"
+      }`}
+    >
       <div
         className="pointer-events-none absolute inset-0"
         style={{

@@ -110,6 +110,10 @@ the PDF product line are intentionally separate design systems — do not merge 
   and links so the site can't drift out of sync.
 - **MDX blog, no database.** Posts are files; SEO (metadata + JSON-LD + sitemap)
   is generated at build.
+- **Filename guard before every build.** `npm run build` first runs
+  `scripts/check-filenames.js` (`prebuild`): image extensions in `public/` must
+  be lowercase, and every asset path in `src/` must match a git-tracked file
+  exactly, including case. Windows ignores case; Vercel's Linux build doesn't.
 - **Two separate sites, one brand.** Voiceover work lives on the Wix-hosted
   clovervoiceover.com; everything else lives here. They cross-link in footers.
 
@@ -135,8 +139,7 @@ thank-you/upsell pages; and an MDX blog with product-style prompt components.
   a local thumbnail.
 - **`/work/tetherking`** — first client case study (MantisPro LLC, Michael
   Pfeiffer). Copy is client-reviewed and must stay verbatim. Assets in
-  `public/images/work/tetherking/` (note the uppercase `.PNG` on `king-1` /
-  `king-2`; Vercel paths are case-sensitive). The commercial is a YouTube Short
+  `public/images/work/tetherking/`. The commercial is a YouTube Short
   played via `YouTubeEmbed` with `vertical` (9:16, native `oar2.jpg` poster).
   OG image: `og-tetherking.jpg` (1200×630, king-2 centred on `#0A0A0A`),
   generated with `node scripts/make-og.js <input> <output> [background]`.
