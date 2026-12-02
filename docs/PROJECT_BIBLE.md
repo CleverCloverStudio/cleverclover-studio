@@ -138,7 +138,7 @@ thank-you/upsell pages; and an MDX blog with product-style prompt components.
   `public/images/work/tetherking/` (note the uppercase `.PNG` on `king-1` /
   `king-2`; Vercel paths are case-sensitive). The commercial is a YouTube Short
   played via `YouTubeEmbed` with `vertical` (9:16, native `oar2.jpg` poster).
-  OG image: `king-2.PNG`.
+  OG image: `og-tetherking.jpg` (1200×630, king-2 centred on `#0A0A0A`).
 - **Testimonials** live in `src/data/testimonials.ts` (pull quote,
   "Refreshing" quote, full interview). Import from there; never retype a
   client quote in a component.

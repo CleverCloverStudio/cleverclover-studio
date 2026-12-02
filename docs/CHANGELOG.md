@@ -7,6 +7,7 @@ worth remembering. Keep it short — what changed and why, not every commit.
 
 ## December 2026
 
+- **12/2/2026 — Added a 1200×630 OG image for `/work/tetherking`** (`og-tetherking.jpg`: king-2 centred on the brand background so link previews show the whole King); page metadata + sitemap updated.
 - **12/2/2026 — Switched the `/work/tetherking` OG image to `king-2.PNG`** (page metadata + sitemap).
 - **12/2/2026 — First client case study: TetherKing (MantisPro LLC).** New
   static route `/work/tetherking` with the approved copy verbatim, Michael
