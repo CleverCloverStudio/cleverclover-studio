@@ -10,6 +10,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/blog`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
     { url: `${BASE}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/work`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
+    {
+      url: `${BASE}/work/tetherking`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+      images: [`${BASE}/images/work/tetherking/king-3.jpg`],
+    },
     { url: `${BASE}/packages`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/services/video`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/services/audio`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },

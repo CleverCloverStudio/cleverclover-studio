@@ -522,6 +522,9 @@ export const packages: Package[] = [
 
 export type WorkCategory = "Video" | "Audio" | "Music" | "Web";
 
+/** "client" = paid client work; anything else is a studio release. */
+export type WorkGroup = "client" | "studio";
+
 export interface WorkProject {
   id: number;
   title: string;
@@ -542,9 +545,32 @@ export interface WorkProject {
   testimonial?: string;
   testimonialAuthor?: string;
   externalUrl?: string;
+  /** Defaults to "studio" when omitted. */
+  group?: WorkGroup;
+  /** Internal case-study route. Cards with an href link there instead of opening the modal. */
+  href?: string;
+  /** Local thumbnail image (used when there is no YouTube/Spotify embed). */
+  image?: string;
+  imagePosition?: string;
 }
 
 export const workProjects: WorkProject[] = [
+  {
+    id: 16,
+    title: "TetherKing",
+    client: "MantisPro LLC",
+    category: "Web",
+    tags: ["Video", "Audio", "Web"],
+    group: "client",
+    href: "/work/tetherking",
+    image: "/images/work/tetherking/king-2.PNG",
+    imagePosition: "50% 55%",
+    description:
+      "A backyard training aid, a crowned rival with the voice of a snotty hall monitor, and a brand that picks a fight on purpose.",
+    challenge: "",
+    solution: "",
+    deliverables: [],
+  },
   {
     id: 14,
     title: "STAR-FALL HEART — An Emo Pop Story Told in the Stars",

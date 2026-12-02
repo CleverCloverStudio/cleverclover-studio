@@ -5,7 +5,7 @@ isn't decided. Claude Code reads this before changing anything; a new developer
 or the owner reads this to understand the whole system without starting from
 zero.
 
-**Last updated:** July 2026
+**Last updated:** December 2026
 
 **Detailed source material:** the original build brief, addenda, and
 page-specific redesign instructions that shaped this site are archived in
@@ -122,6 +122,30 @@ web); packages; products (live Suno prompt packs + God-Mode Guide, sold on
 Gumroad); a filterable 29-track music library with instant Stripe licensing; a
 filterable Work portfolio; About and a Formspree booking form; per-purchase
 thank-you/upsell pages; and an MDX blog with product-style prompt components.
+
+### Work (portfolio)
+
+- **`/work`** renders `workProjects` from `src/lib/data.ts` through
+  `WorkGrid`. One filter bar (All / Video / Audio / Music / Web, matched
+  against `tags`) drives two labeled groups: **Client work** (`group:
+  "client"`, anchor `#client-work`) on top, **Studio releases** (default,
+  anchor `#studio-releases`) below. A group hides when the filter empties it.
+- Studio cards open the in-page modal (YouTube / Spotify / gradient). A card
+  with `href` links to a dedicated case-study page instead; `image` gives it
+  a local thumbnail.
+- **`/work/tetherking`** — first client case study (MantisPro LLC, Michael
+  Pfeiffer). Copy is client-reviewed and must stay verbatim. Assets in
+  `public/images/work/tetherking/` (note the uppercase `.PNG` on `king-1` /
+  `king-2`; Vercel paths are case-sensitive). The commercial is a YouTube Short
+  played via `YouTubeEmbed` with `vertical` (9:16, native `oar2.jpg` poster).
+  OG image: `king-3.jpg`.
+- **Testimonials** live in `src/data/testimonials.ts` (pull quote,
+  "Refreshing" quote, full interview). Import from there; never retype a
+  client quote in a component.
+- **Not built yet:** the Chabad Natick card, the homepage proof strip /
+  testimonial band, and TetherKing proof on `/services/web` and
+  `/services/video`. Chabad is blocked on Chanie's quote approval and the
+  adults-only video check.
 
 ---
 

@@ -8,17 +8,29 @@ interface YouTubeEmbedProps {
   videoId: string;
   title: string;
   ariaLabel?: string;
+  /** 9:16 player for YouTube Shorts, capped at ~360px wide on desktop. */
+  vertical?: boolean;
 }
 
 export default function YouTubeEmbed({
   videoId,
   title,
   ariaLabel = "Play video",
+  vertical = false,
 }: YouTubeEmbedProps) {
   const [playing, setPlaying] = useState(false);
 
+  // Shorts have a native vertical poster (oar2.jpg); maxresdefault is 16:9.
+  const poster = vertical
+    ? `https://img.youtube.com/vi/${videoId}/oar2.jpg`
+    : `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-gold/15 bg-dark-200 shadow-[0_0_80px_rgba(0,0,0,0.6)]">
+    <div
+      className={`relative w-full overflow-hidden rounded-2xl border border-gold/15 bg-dark-200 shadow-[0_0_80px_rgba(0,0,0,0.6)] ${
+        vertical ? "mx-auto aspect-[9/16] max-w-[360px]" : "aspect-video"
+      }`}
+    >
       {playing ? (
         <iframe
           className="absolute inset-0 h-full w-full"
@@ -34,9 +46,10 @@ export default function YouTubeEmbed({
           className="group absolute inset-0 w-full"
         >
           <Image
-            src={`https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`}
+            src={poster}
             alt={title}
             fill
+            sizes={vertical ? "360px" : undefined}
             className="object-cover"
           />
           <div

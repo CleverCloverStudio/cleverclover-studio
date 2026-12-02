@@ -2,8 +2,11 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import type { WorkProject, WorkCategory } from "@/lib/data";
+import type { WorkProject, WorkCategory, WorkGroup } from "@/lib/data";
+
+const MotionLink = motion.create(Link);
 
 const FILTERS: Array<"All" | WorkCategory> = [
   "All",
@@ -13,6 +16,22 @@ const FILTERS: Array<"All" | WorkCategory> = [
   "Web",
 ];
 
+const GROUPS: Array<{ id: WorkGroup; anchor: string; label: string }> = [
+  { id: "client", anchor: "client-work", label: "Client work" },
+  { id: "studio", anchor: "studio-releases", label: "Studio releases" },
+];
+
+const CARD_CLASS =
+  "group flex flex-col overflow-hidden rounded-2xl border border-white/8 bg-dark-200 text-left transition-all duration-300 hover:-translate-y-1 hover:border-white/15 hover:shadow-xl";
+
+const CARD_MOTION = {
+  layout: true,
+  initial: { opacity: 0, scale: 0.96 },
+  animate: { opacity: 1, scale: 1 },
+  exit: { opacity: 0, scale: 0.96 },
+  transition: { duration: 0.25, ease: "easeOut" },
+} as const;
+
 export default function WorkGrid({ projects }: { projects: WorkProject[] }) {
   const [activeFilter, setActiveFilter] = useState<"All" | WorkCategory>("All");
   const [selectedProject, setSelectedProject] = useState<WorkProject | null>(null);
@@ -21,6 +40,124 @@ export default function WorkGrid({ projects }: { projects: WorkProject[] }) {
     activeFilter === "All"
       ? projects
       : projects.filter((p) => p.tags.includes(activeFilter));
+
+  const grouped = GROUPS.map((g) => ({
+    ...g,
+    items: filtered.filter((p) => (p.group ?? "studio") === g.id),
+  }));
+
+  const renderCardInner = (project: WorkProject) => (
+    <>
+      {/* Thumbnail */}
+      <div className="relative h-48 overflow-hidden">
+        {project.youtubeId ? (
+          <>
+            <Image
+              src={`https://img.youtube.com/vi/${project.youtubeId}/maxresdefault.jpg`}
+              alt={project.title}
+              fill
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse 90% 90% at 50% 50%, transparent 30%, rgba(0,0,0,0.55) 100%)",
+              }}
+            />
+          </>
+        ) : project.image ? (
+          <>
+            <Image
+              src={project.image}
+              alt={project.title}
+              fill
+              sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              style={{ objectPosition: project.imagePosition ?? "50% 50%" }}
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse 90% 90% at 50% 50%, transparent 30%, rgba(0,0,0,0.55) 100%)",
+              }}
+            />
+          </>
+        ) : (project.spotifyTrackId || project.spotifyEpisodeId || project.spotifyShowId) ? (
+          /* Spotify branded placeholder */
+          <div className="absolute inset-0 bg-gradient-to-br from-dark-300 to-dark-400">
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse 70% 70% at 50% 40%, rgba(30,215,96,0.10) 0%, transparent 65%)",
+              }}
+            />
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 px-4 text-center">
+              <span className="font-display text-2xl font-black text-cream leading-tight">
+                {project.title.split(" — ")[0]}
+              </span>
+              {project.title.includes(" — ") && (
+                <span className="text-xs font-medium text-muted-light">
+                  {project.title.split(" — ").slice(1).join(" — ")}
+                </span>
+              )}
+            </div>
+            {/* Spotify-green play button */}
+            <div className="absolute inset-0 flex items-end justify-end p-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1DB954] shadow-[0_0_16px_rgba(30,215,96,0.4)] transition-transform duration-300 group-hover:scale-110">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" className="translate-x-0.5 text-black">
+                  <path d="M2 1.5l9 4.5-9 4.5V1.5z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div
+            className={`absolute inset-0 bg-gradient-to-br ${project.gradientFrom ?? "from-dark-300"} ${project.gradientTo ?? "to-dark-400"}`}
+          >
+            <div
+              className="absolute inset-0"
+              style={{
+                background: `radial-gradient(ellipse at 30% 40%, ${project.accentColor ?? "rgba(201,168,76,0.1)"}, transparent 65%)`,
+              }}
+            />
+          </div>
+        )}
+        {/* Tags */}
+        <div className="absolute bottom-3 left-3 flex flex-wrap gap-1.5">
+          {project.tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full border border-white/15 bg-dark/60 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-cream backdrop-blur-sm"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+        {/* Hover overlay */}
+        <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <span className="rounded-full border border-white/20 bg-dark/60 px-4 py-2 text-sm font-semibold text-cream backdrop-blur-sm">
+            {project.href ? "View case study" : project.youtubeId ? "Watch video" : (project.spotifyTrackId || project.spotifyEpisodeId || project.spotifyShowId) ? "Listen now" : "View case study"}
+          </span>
+        </div>
+      </div>
+
+      {/* Card body */}
+      <div className="flex flex-col gap-1.5 p-5">
+        <p className="text-xs font-semibold uppercase tracking-widest text-gold">
+          {project.client}
+        </p>
+        <h3 className="font-display text-lg font-semibold text-cream">
+          {project.title}
+        </h3>
+        <p className="text-sm leading-relaxed text-muted">
+          {project.description}
+        </p>
+      </div>
+    </>
+  );
 
   return (
     <>
@@ -41,117 +178,63 @@ export default function WorkGrid({ projects }: { projects: WorkProject[] }) {
         ))}
       </div>
 
-      {/* Project grid */}
-      <motion.div
-        layout
-        className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
-      >
-        <AnimatePresence mode="popLayout">
-          {filtered.map((project) => (
-            <motion.button
-              key={project.id}
+      {/* Grouped project grids — one filter bar drives both groups */}
+      <AnimatePresence initial={false}>
+        {grouped
+          .filter((g) => g.items.length > 0)
+          .map((g) => (
+            <motion.section
+              key={g.id}
+              id={g.anchor}
+              aria-labelledby={`${g.anchor}-heading`}
               layout
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
               transition={{ duration: 0.25, ease: "easeOut" }}
-              onClick={() => setSelectedProject(project)}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-white/8 bg-dark-200 text-left transition-all duration-300 hover:-translate-y-1 hover:border-white/15 hover:shadow-xl"
+              className="mt-14 scroll-mt-28 first-of-type:mt-12"
             >
-              {/* Thumbnail */}
-              <div className="relative h-48 overflow-hidden">
-                {project.youtubeId ? (
-                  <>
-                    <Image
-                      src={`https://img.youtube.com/vi/${project.youtubeId}/maxresdefault.jpg`}
-                      alt={project.title}
-                      fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div
-                      className="absolute inset-0"
-                      style={{
-                        background:
-                          "radial-gradient(ellipse 90% 90% at 50% 50%, transparent 30%, rgba(0,0,0,0.55) 100%)",
-                      }}
-                    />
-                  </>
-                ) : (project.spotifyTrackId || project.spotifyEpisodeId || project.spotifyShowId) ? (
-                  /* Spotify branded placeholder */
-                  <div className="absolute inset-0 bg-gradient-to-br from-dark-300 to-dark-400">
-                    <div
-                      className="absolute inset-0"
-                      style={{
-                        background:
-                          "radial-gradient(ellipse 70% 70% at 50% 40%, rgba(30,215,96,0.10) 0%, transparent 65%)",
-                      }}
-                    />
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 px-4 text-center">
-                      <span className="font-display text-2xl font-black text-cream leading-tight">
-                        {project.title.split(" — ")[0]}
-                      </span>
-                      {project.title.includes(" — ") && (
-                        <span className="text-xs font-medium text-muted-light">
-                          {project.title.split(" — ").slice(1).join(" — ")}
-                        </span>
-                      )}
-                    </div>
-                    {/* Spotify-green play button */}
-                    <div className="absolute inset-0 flex items-end justify-end p-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1DB954] shadow-[0_0_16px_rgba(30,215,96,0.4)] transition-transform duration-300 group-hover:scale-110">
-                        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" className="translate-x-0.5 text-black">
-                          <path d="M2 1.5l9 4.5-9 4.5V1.5z" />
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <div
-                    className={`absolute inset-0 bg-gradient-to-br ${project.gradientFrom ?? "from-dark-300"} ${project.gradientTo ?? "to-dark-400"}`}
-                  >
-                    <div
-                      className="absolute inset-0"
-                      style={{
-                        background: `radial-gradient(ellipse at 30% 40%, ${project.accentColor ?? "rgba(201,168,76,0.1)"}, transparent 65%)`,
-                      }}
-                    />
-                  </div>
-                )}
-                {/* Tags */}
-                <div className="absolute bottom-3 left-3 flex flex-wrap gap-1.5">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-white/15 bg-dark/60 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-cream backdrop-blur-sm"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                {/* Hover overlay */}
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <span className="rounded-full border border-white/20 bg-dark/60 px-4 py-2 text-sm font-semibold text-cream backdrop-blur-sm">
-                    {project.youtubeId ? "Watch video" : (project.spotifyTrackId || project.spotifyEpisodeId || project.spotifyShowId) ? "Listen now" : "View case study"}
-                  </span>
-                </div>
+              <div className="flex items-center gap-5">
+                <h2
+                  id={`${g.anchor}-heading`}
+                  className="shrink-0 text-xs font-semibold uppercase tracking-[0.2em] text-gold"
+                >
+                  {g.label}
+                </h2>
+                <div className="gold-divider flex-1" />
               </div>
 
-              {/* Card body */}
-              <div className="flex flex-col gap-1.5 p-5">
-                <p className="text-xs font-semibold uppercase tracking-widest text-gold">
-                  {project.client}
-                </p>
-                <h3 className="font-display text-lg font-semibold text-cream">
-                  {project.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-muted">
-                  {project.description}
-                </p>
-              </div>
-            </motion.button>
+              <motion.div
+                layout
+                className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+              >
+                <AnimatePresence mode="popLayout">
+                  {g.items.map((project) =>
+                    project.href ? (
+                      <MotionLink
+                        key={project.id}
+                        href={project.href}
+                        {...CARD_MOTION}
+                        className={CARD_CLASS}
+                      >
+                        {renderCardInner(project)}
+                      </MotionLink>
+                    ) : (
+                      <motion.button
+                        key={project.id}
+                        {...CARD_MOTION}
+                        onClick={() => setSelectedProject(project)}
+                        className={CARD_CLASS}
+                      >
+                        {renderCardInner(project)}
+                      </motion.button>
+                    )
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            </motion.section>
           ))}
-        </AnimatePresence>
-      </motion.div>
+      </AnimatePresence>
 
       {/* Case study modal */}
       <AnimatePresence>

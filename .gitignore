@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local-only handoff docs (never commit)
+docs/client-proof-tetherking-chabad.md

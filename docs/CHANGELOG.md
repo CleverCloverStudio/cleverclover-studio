@@ -5,6 +5,19 @@ worth remembering. Keep it short — what changed and why, not every commit.
 
 ---
 
+## December 2026
+
+- **12/2/2026 — First client case study: TetherKing (MantisPro LLC).** New
+  static route `/work/tetherking` with the approved copy verbatim, Michael
+  Pfeiffer's four-question interview as a Q&A, and "Back off. He's mine." as
+  the oversized closing beat. The commercial (a YouTube Short) plays in a new
+  9:16 mode of `YouTubeEmbed` (`vertical` prop, ~360px wide). Quotes live in
+  the new `src/data/testimonials.ts` so other pages can import them later.
+  `/work` now has "Client work" and "Studio releases" groups under one shared
+  filter bar; the TetherKing card links to the case study instead of opening
+  the modal (`group`, `href`, `image` fields on `WorkProject`). Added to the
+  sitemap with the King (`king-3.jpg`) as its OG image.
+
 ## September 2026
 
 - **9/22/2026 — Added "Built to Be Maintained" workflow video to Work page
