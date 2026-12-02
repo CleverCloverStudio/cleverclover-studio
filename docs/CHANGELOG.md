@@ -7,6 +7,7 @@ worth remembering. Keep it short — what changed and why, not every commit.
 
 ## December 2026
 
+- **12/2/2026 — Switched the `/work/tetherking` OG image to `king-2.PNG`** (page metadata + sitemap).
 - **12/2/2026 — First client case study: TetherKing (MantisPro LLC).** New
   static route `/work/tetherking` with the approved copy verbatim, Michael
   Pfeiffer's four-question interview as a Q&A, and "Back off. He's mine." as

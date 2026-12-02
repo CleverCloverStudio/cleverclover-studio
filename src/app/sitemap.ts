@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.7,
-      images: [`${BASE}/images/work/tetherking/king-3.jpg`],
+      images: [`${BASE}/images/work/tetherking/king-2.PNG`],
     },
     { url: `${BASE}/packages`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/services/video`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },

@@ -8,7 +8,7 @@ import { tetherkingInterview, tetherkingPullQuote } from "@/data/testimonials";
 const TITLE = "TetherKing";
 const DESCRIPTION =
   "He built a better batting trainer. I gave it something to beat. A backyard training aid, a crowned rival with the voice of a snotty hall monitor, and a brand that picks a fight on purpose.";
-const OG_IMAGE = "https://www.cleverclover.studio/images/work/tetherking/king-3.jpg";
+const OG_IMAGE = "https://www.cleverclover.studio/images/work/tetherking/king-2.PNG";
 
 export const metadata: Metadata = {
   title: "TetherKing — Case Study",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "/work/tetherking",
     siteName: "Clever Clover Studio",
-    images: [{ url: OG_IMAGE, width: 941, height: 941, alt: "The King — TetherKing's crowned baseball rival" }],
+    images: [{ url: OG_IMAGE, width: 1122, height: 1402, alt: "The King — TetherKing's crowned baseball rival" }],
     type: "article",
   },
   twitter: {
