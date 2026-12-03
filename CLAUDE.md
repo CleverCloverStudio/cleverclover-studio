@@ -26,7 +26,7 @@ Content ships when it is pushed.
 - **Language:** TypeScript (strict; ~99% of the codebase)
 - **Styling:** Tailwind CSS with a custom theme in `tailwind.config.ts`
 - **Animation:** Framer Motion (cinematic easing — never bouncy)
-- **Fonts:** Google Fonts via `next/font` — serif display + sans body
+- **Fonts:** self-hosted via `next/font/local` (`src/app/fonts/`) — serif display + sans body. Don't switch back to `next/font/google`: it fetches at build time and can fail the build
 - **Package manager:** npm
 - **Forms:** Formspree (`/book` + `/products` signup)
 - **Payments:** Stripe Payment Links (custom songs, licensing, upsells)

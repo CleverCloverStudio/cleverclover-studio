@@ -38,8 +38,9 @@ and serve as living proof of the studio's range and taste.
 - **Language:** TypeScript, strict
 - **Styling:** Tailwind CSS + custom theme
 - **Animation:** Framer Motion
-- **Fonts:** Google Fonts via `next/font` — Playfair Display (serif display) +
-  DM Sans (sans body); JetBrains Mono is also loaded site-wide for accent/mono use
+- **Fonts:** self-hosted via `next/font/local` (files in `src/app/fonts/`) —
+  Playfair Display (serif display, normal + italic) + DM Sans (sans body);
+  JetBrains Mono is also loaded site-wide for accent/mono use (blog prompt blocks)
 - **Hosting:** Vercel (Hobby) — auto-deploy on push to `main`
 - **Repo:** GitHub — `CleverCloverStudio/cleverclover-studio`, branch `main`
 - **Forms:** Formspree · **Payments:** Stripe Payment Links · **Products:** Gumroad
@@ -114,6 +115,23 @@ the PDF product line are intentionally separate design systems — do not merge 
   `scripts/check-filenames.js` (`prebuild`): image extensions in `public/` must
   be lowercase, and every asset path in `src/` must match a git-tracked file
   exactly, including case. Windows ignores case; Vercel's Linux build doesn't.
+- **Self-hosted fonts, no build-time network.** `next/font/google` fetches from
+  Google during every build and intermittently failed ("next/font/google
+  queries have exactly one entry"), the likely cause of the failed deploy at
+  f8fea71. Fonts now load via `next/font/local` in `src/app/layout.tsx` from
+  four files in `src/app/fonts/`: the Latin-subset **variable** woff2 files
+  Google served (byte-identical), one per family/style, so each covers its
+  whole weight range (Playfair 400–900 normal + italic, DM Sans 300–700,
+  JetBrains Mono 400–700). DM Sans italic stays browser-synthesised, as before.
+  CSS variables are unchanged (`--font-playfair`, `--font-dm-sans`,
+  `--font-mono`). Fallback faces ("Playfair Display Fallback" etc.) are
+  declared at the top of `globals.css` with Google's exact metrics, so swap
+  and glyphs outside the subset (→ ↗ ✦) render as before. Site text uses no
+  characters outside the Latin subset; if a page ever needs accented
+  Latin-extended or Cyrillic text, add that subset's file as a second
+  `localFont` source with a `unicode-range` declaration. To refresh a font,
+  download with next/font's old request (Chrome 104 UA) or accept a re-render
+  check: Google serves slightly different builds per browser.
 - **Two separate sites, one brand.** Voiceover work lives on the Wix-hosted
   clovervoiceover.com; everything else lives here. They cross-link in footers.
 

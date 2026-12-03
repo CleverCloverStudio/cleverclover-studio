@@ -7,6 +7,16 @@ worth remembering. Keep it short — what changed and why, not every commit.
 
 ## December 2026
 
+- **12/3/2026 — Self-hosted fonts; builds no longer call Google Fonts.**
+  Playfair Display (normal + italic), DM Sans and JetBrains Mono now load via
+  `next/font/local` from `src/app/fonts/`: four Latin-subset variable woff2
+  files, byte-identical to what `next/font/google` downloaded (146 KB total,
+  down from 16 files across unused subsets). Same CSS variables; fallback
+  faces pinned to Google's metrics in `globals.css`. Verified identical before
+  and after on the homepage and /work/tetherking at 375px and 1280px (every
+  text box to 0.00px, key headings and body pixel-identical) and on the blog's
+  mono blocks. Fixes the intermittent `next/font/google` build failure, the
+  likely cause of the failed Vercel deploy at f8fea71.
 - **12/2/2026 — TetherKing becomes a full-width client feature on /work.** The
   TetherKing grid card is now a full-width card matching Chabad Natick's: case
   study eyebrow, hero line and subhead on the left with "View case study" and
