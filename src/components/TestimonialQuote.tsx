@@ -15,7 +15,7 @@ export default function TestimonialQuote({
   align = "left",
   size = "md",
 }: TestimonialQuoteProps) {
-  const { quote, person, href, linkLabel } = testimonial;
+  const { quote, person, href, linkLabel, closingLine } = testimonial;
   const attribution = [person.name, person.role, person.company]
     .filter(Boolean)
     .join(", ");
@@ -31,9 +31,14 @@ export default function TestimonialQuote({
         >
           &quot;{quote}&quot;
         </p>
+        {closingLine && (
+          <p className="mt-10 font-display text-[clamp(2.25rem,10vw,6rem)] font-bold italic leading-none text-cream">
+            &quot;{closingLine}&quot;
+          </p>
+        )}
       </blockquote>
       <figcaption
-        className={`mt-6 flex flex-col gap-3 ${centered ? "items-center" : ""}`}
+        className={`flex flex-col gap-3 ${closingLine ? "mt-10" : "mt-6"} ${centered ? "items-center" : ""}`}
       >
         <span className="text-xs font-semibold uppercase leading-relaxed tracking-widest text-gold">
           — {attribution}

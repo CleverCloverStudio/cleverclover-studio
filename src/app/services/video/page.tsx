@@ -7,7 +7,14 @@ import ProcessSteps from "@/components/ProcessSteps";
 import { PricingGrid } from "@/components/PricingCard";
 import CTASection from "@/components/CTASection";
 import FeaturedWorkCard from "@/components/FeaturedWorkCard";
-import { videoServiceTypes, videoProcess, videoPricing, videoSamples } from "@/lib/data";
+import YouTubeEmbed from "@/components/YouTubeEmbed";
+import {
+  videoServiceTypes,
+  videoProcess,
+  videoPricing,
+  videoSamples,
+  chabadNatickFeature,
+} from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Video Production",
@@ -103,6 +110,32 @@ export default function VideoPage() {
               items={videoPricing}
               footerNote="Every project is unique. Book a free discovery call to get an exact quote."
             />
+          </AnimatedReveal>
+
+          {/* Proof: Chabad Natick — a client video, right under the prices */}
+          <AnimatedReveal delay={0.1}>
+            <div className="mx-auto mt-16 grid max-w-4xl grid-cols-1 items-center gap-8 rounded-2xl border border-white/8 bg-dark-200 p-5 transition-all duration-300 hover:border-gold/20 md:grid-cols-[320px_1fr] md:gap-12 md:p-8 lg:gap-16 lg:p-10">
+              <YouTubeEmbed
+                videoId={chabadNatickFeature.videoId}
+                title={chabadNatickFeature.videoTitle}
+                ariaLabel={`Play the video: ${chabadNatickFeature.storyHeading}`}
+                vertical
+              />
+              <div className="flex flex-col items-start gap-4">
+                <p className="text-xs font-semibold uppercase leading-relaxed tracking-widest text-gold">
+                  {chabadNatickFeature.videoLabel}
+                </p>
+                <p className="font-display text-2xl italic leading-snug text-cream md:text-3xl">
+                  {chabadNatickFeature.storyHeading}
+                </p>
+                <Link
+                  href={`/work#${chabadNatickFeature.anchor}`}
+                  className="text-sm font-semibold text-cream transition-colors hover:text-gold"
+                >
+                  See the work →
+                </Link>
+              </div>
+            </div>
           </AnimatedReveal>
         </div>
       </section>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
+import WorkFeatureCard from "./WorkFeatureCard";
 import type { WorkProject, WorkCategory, WorkGroup } from "@/lib/data";
 
 const MotionLink = motion.create(Link);
@@ -30,6 +31,15 @@ const CARD_MOTION = {
   animate: { opacity: 1, scale: 1 },
   exit: { opacity: 0, scale: 0.96 },
   transition: { duration: 0.25, ease: "easeOut" },
+} as const;
+
+// Full-width feature cards fade without scaling: on a card this tall a scale-in
+// skews its position, so /work#<anchor> would land under the fixed header.
+const FEATURE_MOTION = {
+  ...CARD_MOTION,
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  exit: { opacity: 0 },
 } as const;
 
 export default function WorkGrid({ projects }: { projects: WorkProject[] }) {
@@ -210,7 +220,17 @@ export default function WorkGrid({ projects }: { projects: WorkProject[] }) {
               >
                 <AnimatePresence mode="popLayout">
                   {g.items.map((project) =>
-                    project.href ? (
+                    project.feature ? (
+                      <motion.article
+                        key={project.id}
+                        id={project.feature.anchor}
+                        aria-label={project.title}
+                        {...FEATURE_MOTION}
+                        className="col-span-full scroll-mt-28"
+                      >
+                        <WorkFeatureCard feature={project.feature} />
+                      </motion.article>
+                    ) : project.href ? (
                       <MotionLink
                         key={project.id}
                         href={project.href}

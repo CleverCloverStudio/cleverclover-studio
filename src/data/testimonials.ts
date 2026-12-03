@@ -19,6 +19,8 @@ export interface Testimonial {
   href?: string;
   /** Link text shown with the quote, e.g. "See the work →". */
   linkLabel?: string;
+  /** A short closing line set apart after the quote, e.g. "10 out of 10!". */
+  closingLine?: string;
 }
 
 export interface InterviewItem {
@@ -40,6 +42,11 @@ export const michaelPfeiffer: TestimonialPerson = {
   name: "Michael Pfeiffer",
   role: "Inventor & Founder",
   company: "MantisPro LLC",
+};
+
+export const chanieFogelman: TestimonialPerson = {
+  name: "Chanie Fogelman",
+  company: "Chabad Center Natick–MetroWest",
 };
 
 // ─── TetherKing / MantisPro LLC ───────────────────────────────────────────────
@@ -94,9 +101,33 @@ export const tetherkingInterview: Interview = {
   href: "/work/tetherking",
 };
 
+// ─── Chabad Center Natick–MetroWest ───────────────────────────────────────────
+
+/** Full quote and closing line for the Chabad Natick card on /work. */
+export const chabadNatickFullQuote: Testimonial = {
+  id: "chabad-natick-full",
+  quote:
+    "He just gets it. People before him couldn't keep the pace, and he does even more than we expect. And somehow it's the exact way that I wanted, without even telling him to do it that way.",
+  closingLine: "10 out of 10!",
+  person: chanieFogelman,
+  href: "/work#chabad-natick",
+};
+
+/** Short version for the homepage band. */
+export const chabadNatickShortQuote: Testimonial = {
+  id: "chabad-natick-short",
+  quote:
+    "He just gets it. People before him couldn't keep the pace, and he does even more than we expect.",
+  person: chanieFogelman,
+  href: "/work#chabad-natick",
+  linkLabel: "See the work →",
+};
+
 export const testimonials: Testimonial[] = [
   tetherkingPullQuote,
   tetherkingRefreshingQuote,
+  chabadNatickFullQuote,
+  chabadNatickShortQuote,
 ];
 
 // ─── Homepage "In their words" band ───────────────────────────────────────────
@@ -105,5 +136,5 @@ export const testimonials: Testimonial[] = [
 
 export const homepageTestimonialBand = {
   eyebrow: "In their words",
-  items: [tetherkingRefreshingQuote] as Testimonial[],
+  items: [tetherkingRefreshingQuote, chabadNatickShortQuote] as Testimonial[],
 };

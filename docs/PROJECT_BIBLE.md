@@ -143,23 +143,38 @@ thank-you/upsell pages; and an MDX blog with product-style prompt components.
   played via `YouTubeEmbed` with `vertical` (9:16, native `oar2.jpg` poster).
   OG image: `og-tetherking.jpg` (1200×630, king-2 centred on `#0A0A0A`),
   generated with `node scripts/make-og.js <input> <output> [background]`.
-- **Testimonials** live in `src/data/testimonials.ts` (pull quote,
-  "Refreshing" quote, full interview). Import from there; never retype a
+- **Chabad Center Natick–MetroWest** — second Client work entry, right after
+  TetherKing. It has no case-study page: it renders as a full-width rich card
+  (`WorkFeatureCard`) because its `workProjects` entry carries a `feature`
+  (`chabadNatickFeature` in `src/lib/data.ts`): eyebrow, italic headline,
+  body, the "Two seats left on the bus." story, the vertical Short
+  `ysJp2WUFPis`, then Chanie Fogelman's full quote with "10 out of 10!" set
+  large as its `closingLine`. Anchor `#chabad-natick` (`/work#chabad-natick`
+  lands below the fixed header; feature cards fade in without scaling so the
+  anchor doesn't drift). Copy is verbatim from Section 3 of the client-proof
+  doc. Filters: tagged Video / Social / Web, so Audio and Music hide it.
+- **Testimonials** live in `src/data/testimonials.ts`: TetherKing pull quote,
+  "Refreshing" quote and full interview; Chanie's full quote (with
+  `closingLine`) and short homepage quote. Import from there; never retype a
   client quote in a component. Every quote renders through
-  `TestimonialQuote` (quote, attribution, optional `linkLabel` link).
+  `TestimonialQuote` (quote, optional oversized closing line, attribution,
+  optional `linkLabel` link).
 - **Homepage client proof:** the proof strip reads `proofItems` in
   `src/lib/data.ts` (static line, stacked on phones). The "In their words"
-  `TestimonialBand` above the final CTA reads `homepageTestimonialBand.items`:
-  one item renders as a centered feature card, two or more as an even row. To
-  add Chanie's quote, add it to `testimonials.ts` and append it to `items`; no
-  layout change needed.
+  `TestimonialBand` above the final CTA reads `homepageTestimonialBand.items`
+  — currently Pfeiffer ("Refreshing") and Chanie (short version), an even
+  two-up row from md, stacked on phones. One item would render as a centered
+  feature card; layout follows the data.
 - **`/services/web`:** TetherKing proof block (desktop screenshot + "Refreshing"
   quote + "See the work →") sits directly under the pricing grid, as evidence
   for the prices.
-- **Not built yet:** the Chabad Natick card and quote, and TetherKing proof on
-  `/services/video`. Chabad is blocked on Chanie's quote approval and the
-  adults-only video check. Note the proof strip already names Chabad Center
-  Natick as a retainer client (doc copy, Section 4).
+- **`/services/video`:** Chabad proof block under the pricing grid: the same
+  Short in the 9:16 player, labeled "Chabad Center Natick–MetroWest", with the
+  story headline and "See the work →" to `/work#chabad-natick`. Reads
+  `chabadNatickFeature`.
+- **Not built yet:** the TetherKing commercial as proof on `/services/video`
+  (the doc's Section 1 lists it). Any further Chabad videos still need the
+  adults-only check in Section 5 of the client-proof doc before they go up.
 
 ---
 

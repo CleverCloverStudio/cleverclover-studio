@@ -7,6 +7,14 @@ worth remembering. Keep it short — what changed and why, not every commit.
 
 ## December 2026
 
+- **12/2/2026 — Chabad Center Natick–MetroWest client proof.** New full-width
+  rich card on `/work` under Client work, after TetherKing (`#chabad-natick`):
+  Section 3 copy verbatim, the "Two seats left on the bus." story, the vertical
+  Short in the 9:16 click-to-play player, and Chanie Fogelman's quote closing
+  on "10 out of 10!". Both versions of her quote are in
+  `src/data/testimonials.ts`; the short one joins the homepage "In their
+  words" band, which is now two cards. `/services/video` gets the same video
+  as client proof under the pricing grid.
 - **12/2/2026 — Client proof on the homepage and /services/web.** The
   homepage proof strip is now the Section 4 line verbatim ("Retained by
   MantisPro LLC & Chabad Center Natick · 8,000+ songs produced · Phoenix, AZ"),

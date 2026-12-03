@@ -1,3 +1,5 @@
+import { chabadNatickFullQuote, type Testimonial } from "@/data/testimonials";
+
 // ─── Home page ────────────────────────────────────────────────────────────────
 
 export const services = [
@@ -545,7 +547,50 @@ export interface WorkProject {
   /** Local thumbnail image (used when there is no YouTube/Spotify embed). */
   image?: string;
   imagePosition?: string;
+  /** Renders as a full-width rich card (story, video, quote) instead of a grid card. */
+  feature?: WorkFeature;
 }
+
+/** Copy for a full-width client card on /work. Verbatim from the client-proof doc. */
+export interface WorkFeature {
+  /** Element id, so /work#<anchor> links straight to the card. */
+  anchor: string;
+  eyebrow: string;
+  headline: string;
+  body: string[];
+  storyHeading: string;
+  /** Story paragraph up to the spoken line, which is set in italics after it. */
+  storyLead: string;
+  storyLine: string;
+  /** Short payoff paragraph, given its own weight. */
+  storyPayoff: string;
+  /** Vertical YouTube Short, played in the 9:16 click-to-play player. */
+  videoId: string;
+  videoTitle: string;
+  /** Short label for the video when it appears elsewhere, e.g. /services/video. */
+  videoLabel: string;
+  quote: Testimonial;
+}
+
+// Section 3 of the client-proof doc, verbatim.
+export const chabadNatickFeature: WorkFeature = {
+  anchor: "chabad-natick",
+  eyebrow: "Client · Chabad Center Natick–MetroWest · Video, Social, Web",
+  headline: "A community's digital team, of one.",
+  body: [
+    "Chabad Center Natick–MetroWest is a synagogue and community center serving Natick and the towns around it. The work started as an hourly trial, and now I'm on their team as a contractor. I run their website and their social media, and I turn their events into videos, so people who weren't in the room can still feel what it was like to be there.",
+    "It's all done from Phoenix, more than two thousand miles away. That only works if you understand what a client wants without needing it spelled out.",
+  ],
+  storyHeading: "Two seats left on the bus.",
+  storyLead:
+    "Chanie was taking a group of women to New York City for her birthday. She'd gotten a bigger bus, bought all kinds of snacks and made little gift bags, and she still had two seats to fill. She wasn't sure she should say the trip was for her birthday. I told her she should, and I gave her the words for the camera:",
+  storyLine: "\"We have more room now! Come with us!\"",
+  storyPayoff: "Both seats were filled.",
+  videoId: "ysJp2WUFPis",
+  videoTitle: "Two seats left on the bus — Chabad Center Natick–MetroWest",
+  videoLabel: "Chabad Center Natick–MetroWest",
+  quote: chabadNatickFullQuote,
+};
 
 export const workProjects: WorkProject[] = [
   {
@@ -563,6 +608,19 @@ export const workProjects: WorkProject[] = [
     challenge: "",
     solution: "",
     deliverables: [],
+  },
+  {
+    id: 17,
+    title: "Chabad Center Natick–MetroWest",
+    client: "Chabad Center Natick–MetroWest",
+    category: "Video",
+    tags: ["Video", "Social", "Web"],
+    group: "client",
+    description: "",
+    challenge: "",
+    solution: "",
+    deliverables: [],
+    feature: chabadNatickFeature,
   },
   {
     id: 14,
