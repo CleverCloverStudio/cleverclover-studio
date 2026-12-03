@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import PageHero from "@/components/PageHero";
+import TestimonialQuote from "@/components/TestimonialQuote";
+import { tetherkingRefreshingQuote } from "@/data/testimonials";
 import SectionHeading from "@/components/SectionHeading";
 import AnimatedReveal from "@/components/AnimatedReveal";
 import { PricingGrid } from "@/components/PricingCard";
@@ -130,6 +133,31 @@ export default function WebPage() {
               items={webPricing}
               footerNote="Need something in between? Every project is custom-scoped. Book a discovery call and we'll build a quote around your goals."
             />
+          </AnimatedReveal>
+
+          {/* Proof: TetherKing — a live client site, right under the prices */}
+          <AnimatedReveal delay={0.1}>
+            <div className="mt-16 grid grid-cols-1 items-center gap-10 rounded-2xl border border-white/8 bg-dark-200 p-5 transition-all duration-300 hover:border-gold/20 md:p-8 lg:grid-cols-[1.3fr_1fr] lg:gap-14 lg:p-10">
+              <div className="overflow-hidden rounded-xl border border-white/10 bg-dark-300 shadow-[0_0_60px_rgba(0,0,0,0.55)]">
+                <div className="flex items-center gap-3 border-b border-white/8 px-4 py-2.5">
+                  <div className="flex gap-1.5" aria-hidden="true">
+                    <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                  </div>
+                  <span className="truncate text-xs text-muted">thetetherking.com</span>
+                </div>
+                <Image
+                  src="/images/work/tetherking/site-desktop.png"
+                  alt="thetetherking.com on desktop — the King asks “You think you can hit me?” above the hero"
+                  width={1853}
+                  height={946}
+                  sizes="(min-width: 1280px) 640px, (min-width: 1024px) 52vw, 100vw"
+                  className="h-auto w-full"
+                />
+              </div>
+              <TestimonialQuote testimonial={tetherkingRefreshingQuote} />
+            </div>
           </AnimatedReveal>
         </div>
       </section>

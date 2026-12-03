@@ -7,6 +7,16 @@ worth remembering. Keep it short — what changed and why, not every commit.
 
 ## December 2026
 
+- **12/2/2026 — Client proof on the homepage and /services/web.** The
+  homepage proof strip is now the Section 4 line verbatim ("Retained by
+  MantisPro LLC & Chabad Center Natick · 8,000+ songs produced · Phoenix, AZ"),
+  shown static instead of a marquee: stacked on phones, one row from md. New
+  "In their words" `TestimonialBand` above the final CTA, driven by
+  `homepageTestimonialBand` in `src/data/testimonials.ts`: one quote renders as
+  a centered feature card, two become an even row (Chanie's card will drop in
+  from data). `/services/web` gets a TetherKing proof block directly under the
+  pricing grid: desktop screenshot + the "Refreshing" quote + "See the work →".
+  Shared `TestimonialQuote` component renders every quote and attribution.
 - **12/2/2026 — Build guard for asset filenames; mobile fixes on /work and
   /work/tetherking.** Renamed every uppercase image extension in `public/` to
   lowercase (`og-image.png`, `king-1.png`, `king-2.png`) and updated all

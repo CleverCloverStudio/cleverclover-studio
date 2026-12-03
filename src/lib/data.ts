@@ -50,18 +50,11 @@ export const services = [
   },
 ];
 
+// Homepage proof strip — Section 4 of the client-proof doc, verbatim.
 export const proofItems = [
-  "8,000+ Songs Produced",
-  "Eliances Member",
-  "4 Artists Distributed Globally",
-  "5,000+ AI Tracks Generated",
-  "DaVinci Resolve",
-  "Phoenix, Arizona",
-  "DistroKid Distribution",
-  "Wix Studio",
-  "Next.js",
-  "Adobe Creative Suite",
-  "RadiaRadio on YouTube",
+  "Retained by MantisPro LLC & Chabad Center Natick",
+  "8,000+ songs produced",
+  "Phoenix, AZ",
 ];
 
 

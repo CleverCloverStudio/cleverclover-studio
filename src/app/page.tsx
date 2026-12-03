@@ -6,7 +6,9 @@ import SectionHeading from "@/components/SectionHeading";
 import CTASection from "@/components/CTASection";
 import AnimatedReveal from "@/components/AnimatedReveal";
 import FeaturedWorkCard from "@/components/FeaturedWorkCard";
+import TestimonialBand from "@/components/TestimonialBand";
 import { services, proofItems, featuredWork } from "@/lib/data";
+import { homepageTestimonialBand } from "@/data/testimonials";
 
 export default function Home() {
   return (
@@ -63,21 +65,22 @@ export default function Home() {
       </section>
 
       {/* ─── Proof Strip ──────────────────────────────────────── */}
-      <section className="overflow-hidden border-y border-white/5 bg-dark py-7">
-        <div
-          className="flex gap-0 whitespace-nowrap"
-          style={{ animation: "marquee 40s linear infinite" }}
-        >
-          {/* Duplicate for seamless loop */}
-          {[...proofItems, ...proofItems].map((item, i) => (
-            <span key={i} className="flex items-center">
-              <span className="px-8 text-sm font-medium tracking-wide text-muted-light">
+      {/* Static line: stacked on phones, one row with gold separators from md */}
+      <section className="border-y border-white/5 bg-dark py-7">
+        <ul className="mx-auto flex max-w-7xl flex-col items-center gap-2 px-6 text-center md:flex-row md:justify-center md:gap-0">
+          {proofItems.map((item, i) => (
+            <li key={item} className="flex items-center">
+              {i > 0 && (
+                <span className="hidden px-5 text-gold md:inline" aria-hidden="true">
+                  ·
+                </span>
+              )}
+              <span className="text-balance text-sm font-medium tracking-wide text-muted-light">
                 {item}
               </span>
-              <span className="text-gold/40" aria-hidden="true">◆</span>
-            </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       {/* ─── Featured Work ────────────────────────────────────── */}
@@ -107,6 +110,12 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ─── Testimonials ─────────────────────────────────────── */}
+      <TestimonialBand
+        eyebrow={homepageTestimonialBand.eyebrow}
+        testimonials={homepageTestimonialBand.items}
+      />
 
       {/* ─── CTA ──────────────────────────────────────────────── */}
       <CTASection

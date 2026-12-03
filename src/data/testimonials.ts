@@ -6,7 +6,8 @@
 
 export interface TestimonialPerson {
   name: string;
-  role: string;
+  /** Optional: some attributions are name + organization only. */
+  role?: string;
   company: string;
 }
 
@@ -16,6 +17,8 @@ export interface Testimonial {
   person: TestimonialPerson;
   /** Case study or work entry this quote points to. */
   href?: string;
+  /** Link text shown with the quote, e.g. "See the work →". */
+  linkLabel?: string;
 }
 
 export interface InterviewItem {
@@ -57,6 +60,7 @@ export const tetherkingRefreshingQuote: Testimonial = {
     "Refreshing. I can worry about and tinker with the things I need to be concerned with, and just trust that everything else will be handled.",
   person: michaelPfeiffer,
   href: "/work/tetherking",
+  linkLabel: "See the work →",
 };
 
 /** The full four-question interview ("In His Words"). */
@@ -94,3 +98,12 @@ export const testimonials: Testimonial[] = [
   tetherkingPullQuote,
   tetherkingRefreshingQuote,
 ];
+
+// ─── Homepage "In their words" band ───────────────────────────────────────────
+// Add a testimonial to `items` and it appears as a second card; the band
+// switches from one centered card to a two-up row on its own.
+
+export const homepageTestimonialBand = {
+  eyebrow: "In their words",
+  items: [tetherkingRefreshingQuote] as Testimonial[],
+};

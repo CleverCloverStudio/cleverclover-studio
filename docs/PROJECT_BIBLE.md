@@ -145,11 +145,21 @@ thank-you/upsell pages; and an MDX blog with product-style prompt components.
   generated with `node scripts/make-og.js <input> <output> [background]`.
 - **Testimonials** live in `src/data/testimonials.ts` (pull quote,
   "Refreshing" quote, full interview). Import from there; never retype a
-  client quote in a component.
-- **Not built yet:** the Chabad Natick card, the homepage proof strip /
-  testimonial band, and TetherKing proof on `/services/web` and
+  client quote in a component. Every quote renders through
+  `TestimonialQuote` (quote, attribution, optional `linkLabel` link).
+- **Homepage client proof:** the proof strip reads `proofItems` in
+  `src/lib/data.ts` (static line, stacked on phones). The "In their words"
+  `TestimonialBand` above the final CTA reads `homepageTestimonialBand.items`:
+  one item renders as a centered feature card, two or more as an even row. To
+  add Chanie's quote, add it to `testimonials.ts` and append it to `items`; no
+  layout change needed.
+- **`/services/web`:** TetherKing proof block (desktop screenshot + "Refreshing"
+  quote + "See the work →") sits directly under the pricing grid, as evidence
+  for the prices.
+- **Not built yet:** the Chabad Natick card and quote, and TetherKing proof on
   `/services/video`. Chabad is blocked on Chanie's quote approval and the
-  adults-only video check.
+  adults-only video check. Note the proof strip already names Chabad Center
+  Natick as a retainer client (doc copy, Section 4).
 
 ---
 
