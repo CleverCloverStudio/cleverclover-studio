@@ -7,6 +7,13 @@ worth remembering. Keep it short — what changed and why, not every commit.
 
 ## December 2026
 
+- **12/2/2026 — TetherKing becomes a full-width client feature on /work.** The
+  TetherKing grid card is now a full-width card matching Chabad Natick's: case
+  study eyebrow, hero line and subhead on the left with "View case study" and
+  "Visit thetetherking.com ↗", the king-2 pose on the right (stacked on
+  mobile), and Pfeiffer's pull quote below. Copy reused from the case study
+  only. `WorkFeature` now takes either a video or an image, plus optional
+  story and links.
 - **12/2/2026 — Chabad Center Natick–MetroWest client proof.** New full-width
   rich card on `/work` under Client work, after TetherKing (`#chabad-natick`):
   Section 3 copy verbatim, the "Two seats left on the bus." story, the vertical

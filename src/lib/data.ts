@@ -1,4 +1,8 @@
-import { chabadNatickFullQuote, type Testimonial } from "@/data/testimonials";
+import {
+  chabadNatickFullQuote,
+  tetherkingPullQuote,
+  type Testimonial,
+} from "@/data/testimonials";
 
 // ─── Home page ────────────────────────────────────────────────────────────────
 
@@ -558,22 +562,47 @@ export interface WorkFeature {
   eyebrow: string;
   headline: string;
   body: string[];
-  storyHeading: string;
+  /** Optional short story under the body: heading, lead, italic spoken line, payoff. */
+  storyHeading?: string;
   /** Story paragraph up to the spoken line, which is set in italics after it. */
-  storyLead: string;
-  storyLine: string;
+  storyLead?: string;
+  storyLine?: string;
   /** Short payoff paragraph, given its own weight. */
-  storyPayoff: string;
-  /** Vertical YouTube Short, played in the 9:16 click-to-play player. */
-  videoId: string;
-  videoTitle: string;
+  storyPayoff?: string;
+  /** Media column: a vertical YouTube Short (9:16 click-to-play) or a still image. */
+  videoId?: string;
+  videoTitle?: string;
   /** Short label for the video when it appears elsewhere, e.g. /services/video. */
-  videoLabel: string;
+  videoLabel?: string;
+  image?: { src: string; width: number; height: number; alt: string };
+  /** Buttons under the copy; the first is the primary (gold) one. */
+  links?: Array<{ label: string; href: string; external?: boolean }>;
   quote: Testimonial;
 }
 
+// Copy reused from the TetherKing card and the /work/tetherking hero, verbatim.
+export const tetherkingFeature = {
+  anchor: "tetherking",
+  eyebrow: "Client · MantisPro LLC · Character, Voice, Video, Social, Web",
+  headline: "He built a better batting trainer. I gave it something to beat.",
+  body: [
+    "A backyard training aid, a crowned rival with the voice of a snotty hall monitor, and a brand that picks a fight on purpose.",
+  ],
+  image: {
+    src: "/images/work/tetherking/king-2.png",
+    width: 1122,
+    height: 1402,
+    alt: "The King — TetherKing's crowned, one-eyed baseball rival",
+  },
+  links: [
+    { label: "View case study", href: "/work/tetherking" },
+    { label: "Visit thetetherking.com ↗", href: "https://thetetherking.com", external: true },
+  ],
+  quote: tetherkingPullQuote,
+} satisfies WorkFeature;
+
 // Section 3 of the client-proof doc, verbatim.
-export const chabadNatickFeature: WorkFeature = {
+export const chabadNatickFeature = {
   anchor: "chabad-natick",
   eyebrow: "Client · Chabad Center Natick–MetroWest · Video, Social, Web",
   headline: "A community's digital team, of one.",
@@ -590,7 +619,7 @@ export const chabadNatickFeature: WorkFeature = {
   videoTitle: "Two seats left on the bus — Chabad Center Natick–MetroWest",
   videoLabel: "Chabad Center Natick–MetroWest",
   quote: chabadNatickFullQuote,
-};
+} satisfies WorkFeature;
 
 export const workProjects: WorkProject[] = [
   {
@@ -601,13 +630,12 @@ export const workProjects: WorkProject[] = [
     tags: ["Video", "Audio", "Web"],
     group: "client",
     href: "/work/tetherking",
-    image: "/images/work/tetherking/king-2.png",
-    imagePosition: "50% 55%",
     description:
       "A backyard training aid, a crowned rival with the voice of a snotty hall monitor, and a brand that picks a fight on purpose.",
     challenge: "",
     solution: "",
     deliverables: [],
+    feature: tetherkingFeature,
   },
   {
     id: 17,

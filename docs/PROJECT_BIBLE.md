@@ -143,16 +143,26 @@ thank-you/upsell pages; and an MDX blog with product-style prompt components.
   played via `YouTubeEmbed` with `vertical` (9:16, native `oar2.jpg` poster).
   OG image: `og-tetherking.jpg` (1200×630, king-2 centred on `#0A0A0A`),
   generated with `node scripts/make-og.js <input> <output> [background]`.
-- **Chabad Center Natick–MetroWest** — second Client work entry, right after
-  TetherKing. It has no case-study page: it renders as a full-width rich card
-  (`WorkFeatureCard`) because its `workProjects` entry carries a `feature`
-  (`chabadNatickFeature` in `src/lib/data.ts`): eyebrow, italic headline,
-  body, the "Two seats left on the bus." story, the vertical Short
-  `ysJp2WUFPis`, then Chanie Fogelman's full quote with "10 out of 10!" set
-  large as its `closingLine`. Anchor `#chabad-natick` (`/work#chabad-natick`
-  lands below the fixed header; feature cards fade in without scaling so the
-  anchor doesn't drift). Copy is verbatim from Section 3 of the client-proof
-  doc. Filters: tagged Video / Social / Web, so Audio and Music hide it.
+- **Client feature cards.** Both Client work entries render as equal
+  full-width cards (`WorkFeatureCard`) because their `workProjects` entries
+  carry a `feature` (`WorkFeature` in `src/lib/data.ts`). Layout: copy on the
+  left, media on the right in a 340px column (vertical Short or framed still),
+  stacking on mobile; then the client quote, centred, below a divider.
+  Optional parts: a short story block, link buttons (first one gold), and a
+  quote `closingLine`. Feature cards fade in without scaling so `/work#<anchor>`
+  lands below the fixed header.
+  - **TetherKing** (`tetherkingFeature`, anchor `#tetherking`): case-study
+    eyebrow, the hero line "He built a better batting trainer. I gave it
+    something to beat." and subhead, buttons "View case study" →
+    `/work/tetherking` and "Visit thetetherking.com ↗", the king-2 pose, and
+    Pfeiffer's pull quote. All copy reused from the case study; none new.
+  - **Chabad Center Natick–MetroWest** (`chabadNatickFeature`, anchor
+    `#chabad-natick`, no case-study page): eyebrow, italic headline, body, the
+    "Two seats left on the bus." story, the vertical Short `ysJp2WUFPis`
+    (NYC trip reel), then Chanie Fogelman's full quote with "10 out of 10!" as
+    its `closingLine`. Copy verbatim from Section 3 of the client-proof doc.
+    Chanie approved the quotes; the pre-Chanukah reel is excluded because it
+    shows children. Tagged Video / Social / Web, so Audio and Music hide it.
 - **Testimonials** live in `src/data/testimonials.ts`: TetherKing pull quote,
   "Refreshing" quote and full interview; Chanie's full quote (with
   `closingLine`) and short homepage quote. Import from there; never retype a
